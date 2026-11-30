@@ -1,12 +1,3 @@
-"""
-generate_results.py  -  menghasilkan SEMUA angka, tabel, dan gambar untuk bagian
-"Results and Discussion" naskah SMATIKA, memakai pipeline yang SAMA dengan pengembangan.py.
-
-Pemakaian:
-    python generate_results.py dataset_suv.csv            # K otomatis (elbow)
-    python generate_results.py dataset_suv.csv --k 4      # paksa K tertentu
-Output ada di folder ./hasil_jurnal/
-"""
 import argparse, os, json
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
@@ -24,7 +15,7 @@ def load(path):
     n_suv = len(suv)
     for c in FEATURES:
         suv[c] = pd.to_numeric(suv[c], errors="coerce")
-    suv = suv.dropna(subset=FEATURES).reset_index(drop=True)      # nama ikut terfilter -> tidak bergeser
+    suv = suv.dropna(subset=FEATURES).reset_index(drop=True)      
     name_col = next((c for c in suv.columns if c.lower() in NAME_COLS), None)
     return raw, n_suv, suv, name_col
 
